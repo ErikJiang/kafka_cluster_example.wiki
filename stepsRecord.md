@@ -19,10 +19,10 @@ docker-compose -f kafka/docker-compose.yml up -d
 # 查看 kfk1 相关信息
 kafkacat -L -b kfk1:19092
 
-# 创建一个中间人（broker）为 kfk1 向主题(topic) test 推送消息的生产者
+# 创建一个中间人（broker）为 kfk1 向主题(topic) hello 推送消息的生产者
 kafkacat -P -b kfk1:19092 -t test
 
-# 创建一个中间人（broker）为 kfk3 从主题(topic) test 接收消息的消费者
+# 创建一个中间人（broker）为 kfk3 从主题(topic) hello 接收消息的消费者
 kafkacat -C -b kfk3:39092 -t test
 ```
 
