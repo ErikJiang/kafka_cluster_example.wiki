@@ -20,10 +20,10 @@ docker-compose -f kafka/docker-compose.yml up -d
 kafkacat -L -b kfk1:19092
 
 # 创建一个中间人（broker）为 kfk1 向主题(topic) hello 推送消息的生产者
-kafkacat -P -b kfk1:19092 -t test
+kafkacat -P -b kfk1:19092 -t hello
 
 # 创建一个中间人（broker）为 kfk3 从主题(topic) hello 接收消息的消费者
-kafkacat -C -b kfk3:39092 -t test
+kafkacat -C -b kfk3:39092 -t hello
 ```
 
 ### 4. 使用生产者服务推送消息
