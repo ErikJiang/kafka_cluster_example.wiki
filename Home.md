@@ -9,3 +9,5 @@ https://docs.confluent.io/current/app-development/kafkacat-usage.html
 ---
 
 http://www.ruanyifeng.com/blog/2015/02/make.html
+
+https://segmentfault.com/a/1190000016154678
