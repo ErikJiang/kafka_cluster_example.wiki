@@ -1,6 +1,5 @@
-Welcome to the kafka_tutorial wiki!
 
-Hope you guys like it!
+> I hope you guys like it!
 
 这个实例做了些什么？
 1. 搭建了一个拥有 3 个节点 kafka 和 3 个 zookeeper 的 docker 集群服务；
