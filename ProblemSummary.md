@@ -18,4 +18,5 @@ org.apache.zookeeper.KeeperException$NodeExistsException: KeeperErrorCode = Node
 
 处理：检查 `volumes` 本地挂载的目录中是否存在数据文件，若存在，尝试清空文件重新构建服务
 
-
+#### 3. 问题：并发消息时，消费组中始终仅有消费者A能够订阅到消息，其他消费者无任何数据接收？
+处理：检查发现，发布消息的 topic 下仅有一个 partition，这即是仅有一个消费者能够订阅消息的原因，kafka 中一个 partition 对应一个消费者；解决方法，即在创建 topic 时，需要设置多个partition，partition number > consumer number;
