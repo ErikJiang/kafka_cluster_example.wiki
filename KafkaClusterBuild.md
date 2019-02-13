@@ -136,7 +136,14 @@
 如上所示，kafka集群主要由 kfk1、kfk2、kfk3 三个节点构成，并且都分别连接了 zookeeper 集群的 12181、22181、32181 客户端端口；
 
 ### 3. 设置 Hosts 域名
-由于 docker network 外部无法访问到 kfk1、kfk2、kfk3，所以需要对 /etc/hosts 文件进行设置；添加如下即可：
+由于 docker network 外部无法访问到 kfk1、kfk2、kfk3，所以需要对 /etc/hosts 文件进行设置；
+
+首先，使用 `ipconfig` 或 `ifconfig -a` 查看本地IP，然后在 hosts 文件中添加映射关系：
+
+* windows 用户可以使用 [Hosts File Editor](https://github.com/scottlerch/HostsFileEditor) 进行添加修改；
+* linux 用户直接 `vim /etc/hosts` 修改即可；
+
+类似如下：
 ```
 # 假设本地IP为: 192.168.0.166
 192.168.0.166 kfk1 kfk2 kfk3
@@ -147,7 +154,7 @@
 ``` sh
 $ docker-compose up -d
 ```
-ok，至此 zookeeper 及 kafka 集群构建完成，如果构建过程出现问题，可查看[问题汇总]()
+ok，至此 zookeeper 及 kafka 集群构建完成，如果构建过程出现问题，可查看：[问题汇总](https://github.com/ErikJiang/kafka_cluster_example/wiki/ProblemSummary)
 
 ### 5. 测试运行情况
 我们将使用 kafkacat 工具来对我们搭建的集群进行测试
