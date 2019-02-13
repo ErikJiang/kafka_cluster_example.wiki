@@ -15,8 +15,14 @@
 ---
 
 ## 搭建 Kafka 集群
+搭建过程参照了 [Building Apache Kafka cluster using docker-compose and VirtualBox](https://better-coding.com/building-apache-kafka-cluster-using-docker-compose-and-virtualbox/) 有兴趣可以看看原文；
+
+服务构建的关联图参考如下：
 ![](https://user-images.githubusercontent.com/10629406/52687391-ab74db80-2f8c-11e9-8f72-aabc62a79e90.gif)
 
+#### 1. 首先准备基本环境
+* 一台类 unix 系统的主机（max osx、centos、ubuntu...）
+* 安装 docker 及 docker-compose，具体安装请根据系统环境搜索对应安装方法，这里提供一个[ centos 的安装方法](http://erikjiang.github.io/2018/11/13/InstallDockerCentOS/)
 
 ## 创建发布订阅服务
 
