@@ -78,6 +78,11 @@
 
 具体说明见[ ZooKeeper 官方文档](https://zookeeper.apache.org/doc/current/zookeeperStarted.html)；
 
+想查看 zookeeper 镜像支持的更多环境变量，可使用如下命令：
+``` sh
+$ docker run <IMAGE ID> env
+```
+
 
 #### 2.2. 多节点 kafka
 ``` yaml
