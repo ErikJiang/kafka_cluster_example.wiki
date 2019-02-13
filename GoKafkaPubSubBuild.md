@@ -16,7 +16,9 @@
 * consume dockerfile 配置文件见：[src/consume/dockerfile](https://github.com/ErikJiang/kafka_cluster_example/blob/master/src/consume/dockerfile)
 * docker-compose 编排配置文件见：[src/docker-compose.yml](https://github.com/ErikJiang/kafka_cluster_example/blob/master/src/docker-compose.yml)
 
-## 关于发布的实现
+## 关于发布
+
+此处仅展示关于发布的关键代码片段：
 
 ``` go
 // action 创建 Kafka 生产者
@@ -129,8 +131,9 @@ func httpServer(producer sarama.AsyncProducer, topicName, listenAddr string) err
 }
 ```
 
-## 关于订阅的实现
+## 关于订阅
 
+订阅的代码片段如下：
 ``` go
 // clusterConsumer 创建消费者并订阅消息
 func clusterConsumer(wg *sync.WaitGroup, brokers, topics []string, groupID string) {
@@ -187,6 +190,9 @@ Loop:
 ```
 
 ## Docker 构建镜像
+
+此处仅展示 produce 节点镜像构建配置，consume 节点配置与此类似：
+
 ``` sh
 ############################
 # STEP 1 构建可执行文件
@@ -216,7 +222,6 @@ WORKDIR /src/app
 # 为 go build 设置环境变量:
 # * CGO_ENABLED=0 表示构建一个静态链接的可执行程序
 # * GOOS=linux GOARCH=amd64 表示指定linux 64位的运行环境
-# * GOPROXY=https://goproxy.io 指定代理地址
 # * GOFLAGS=-mod=vendor 在执行 `go build` 强制查看 `/vendor` 目录
 ENV CGO_ENABLED=0 GOOS=linux GOARCH=amd64 GOFLAGS=-mod=vendor
 
@@ -254,6 +259,8 @@ ENTRYPOINT [ "/produce" ]
 
 ## Docker Compose 编排
 
+构建一个发布节点，两个订阅节点：
+
 ``` yaml
 version: '3'
 services:
@@ -288,3 +295,7 @@ networks:
     external:
       name: kafka_default
 ```
+此处的 docker compose 复用了之前构建 kafka 集群时的默认网路 kafka_default，
+
+只有这样才能保证订阅和发布程序能够与 kafka 集群保持有效通信；
+---
