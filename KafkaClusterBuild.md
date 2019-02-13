@@ -8,8 +8,10 @@
 ![](https://user-images.githubusercontent.com/10629406/52687391-ab74db80-2f8c-11e9-8f72-aabc62a79e90.gif)
 
 ### 1. 首先准备基本环境
-* 一台类 unix 系统的主机（mac、centos、ubuntu...）
-* 安装 docker 及 docker-compose，具体安装请根据系统环境搜索对应安装方法，这里提供一个[ centos 的安装方法](http://erikjiang.github.io/2018/11/13/InstallDockerCentOS/)
+
+1.1. 需要一台 like unix 系统的主机（mac、centos、ubuntu...）,当然也可以使用 windows，但需要安装 mingw (https://osdn.net/projects/mingw/releases/)；
+
+1.2. 安装 docker 及 docker-compose，具体安装请根据系统环境搜索对应安装方法，这里提供一个[ centos 的安装方法](http://erikjiang.github.io/2018/11/13/InstallDockerCentOS/)
 
 ### 2. 编写 docker compose 配置
 项目 compose 编排配置见: [kafka/docker-compose.yml](https://github.com/ErikJiang/kafka_cluster_example/blob/master/kafka/docker-compose.yml)
