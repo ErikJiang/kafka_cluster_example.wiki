@@ -14,10 +14,9 @@
 
 ---
 
-1. [使用 Docker Compose 构建 Kafka 集群]()
+1. [使用 Docker Compose 构建 Kafka 集群](https://github.com/ErikJiang/kafka_cluster_example/wiki/KafkaClusterBuild)
 
-2. 创建发布订阅服务
-
+2. [使用 Golang 创建 Kafka Pub/Sub 实例](https://github.com/ErikJiang/kafka_cluster_example/wiki/GoKafkaPubSubBuild)
 
 3. 并发测试
 
