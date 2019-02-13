@@ -1,8 +1,8 @@
 
-> I hope you guys like it!
+> Hope you guys like it!
 
 这个实例做了些什么？
-1. 搭建了一个拥有 3 个节点 kafka 和 3 个 zookeeper 的 docker 集群服务；
+1. 搭建了一个拥有 3 个节点 kafka 和 zookeeper 的 docker 集群服务；
 2. 创建了 1 个消息数据生产发布者和 2 个数据消费订阅者的 docker 服务；
 3. 使用 ab 进行了并发测试，验证测试成果；
 
