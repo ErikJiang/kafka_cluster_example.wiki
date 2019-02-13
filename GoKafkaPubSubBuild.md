@@ -131,9 +131,160 @@ func httpServer(producer sarama.AsyncProducer, topicName, listenAddr string) err
 
 ## 关于订阅的实现
 
+``` go
+// clusterConsumer 创建消费者并订阅消息
+func clusterConsumer(wg *sync.WaitGroup, brokers, topics []string, groupID string) {
+	defer wg.Done()
+	config := cluster.NewConfig()
+	config.Consumer.Return.Errors = true
+	config.Group.Return.Notifications = true
+	config.Version = sarama.V2_1_0_0
+	config.Consumer.Offsets.Initial = sarama.OffsetNewest
 
+	// 初始化消费者
+	consumer, err := cluster.NewConsumer(brokers, groupID, topics, config)
+	if err != nil {
+		log.Debug().Msgf("%s: sarama.NewSyncProducer err, message=%s \n", groupID, err)
+		return
+	}
+	defer consumer.Close()
 
-## Docker 服务编排
+	// 捕获终止中断信号触发程序退出
+	signals := make(chan os.Signal, 1)
+	signal.Notify(signals, os.Interrupt, syscall.SIGTERM)
 
+	// 消费错误信息
+	go func() {
+		for err := range consumer.Errors() {
+			log.Debug().Msgf("%s:Error: %s\n", groupID, err.Error())
+		}
+	}()
 
+	// 消费通知信息
+	go func() {
+		for ntf := range consumer.Notifications() {
+			log.Debug().Msgf("%s:Rebalanced: %v \n", groupID, ntf)
+		}
+	}()
 
+	// 消费信息及监听信号
+	var successes int
+Loop:
+	for {
+		select {
+		case msg, ok := <-consumer.Messages():
+			if ok {
+				...
+				consumer.MarkOffset(msg, "") // 标记信息为已处理
+				successes++
+			}
+		case <-signals:
+			break Loop
+		}
+	}
+	log.Debug().Msgf("%s consume %d messages", groupID, successes)
+}
+```
+
+## Docker 构建镜像
+``` sh
+############################
+# STEP 1 构建可执行文件
+############################
+
+# 指定 GO 版本号
+ARG GO_VERSION=1.11.1
+
+# 指定构建环境
+FROM golang:${GO_VERSION}-alpine3.7 AS builder
+
+# china aliyun mirrors
+RUN echo "http://mirrors.aliyun.com/alpine/v3.7/main/" > /etc/apk/repositories
+
+# ca-certificates is required to call HTTPS endpoints.
+# tzdata is required to time zone info.
+RUN apk update && apk upgrade && apk add --no-cache ca-certificates tzdata && update-ca-certificates
+
+# 创建用户 appuser
+RUN adduser -D -g '' appuser
+
+# 复制源码并指定工作目录
+RUN mkdir -p /src/app
+COPY . /src/app
+WORKDIR /src/app
+
+# 为 go build 设置环境变量:
+# * CGO_ENABLED=0 表示构建一个静态链接的可执行程序
+# * GOOS=linux GOARCH=amd64 表示指定linux 64位的运行环境
+# * GOPROXY=https://goproxy.io 指定代理地址
+# * GOFLAGS=-mod=vendor 在执行 `go build` 强制查看 `/vendor` 目录
+ENV CGO_ENABLED=0 GOOS=linux GOARCH=amd64 GOFLAGS=-mod=vendor
+
+# 构建可执行文件
+RUN go build -a -installsuffix cgo -ldflags="-w -s" -o /src/app/produce
+
+############################
+# STEP 2 构建镜像
+############################
+
+# 指定最小镜像源
+FROM scratch AS final
+
+# 设置系统语言
+ENV LANG en_US.UTF-8
+
+# 从 builder 中导入时区信息
+COPY --from=builder /usr/share/zoneinfo /usr/share/zoneinfo
+
+# 从 builder 中导入证书
+COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+
+# 从 builder 中导入用户及组相关文件
+COPY --from=builder /etc/passwd /etc/passwd
+
+# 将构建的可执行文件复制到新镜像中
+COPY --from=builder /src/app/produce /produce
+
+# 端口申明
+EXPOSE 9000
+
+# 运行
+ENTRYPOINT [ "/produce" ]
+```
+
+## Docker Compose 编排
+
+``` yaml
+version: '3'
+services:
+  produce:
+    build: ./produce
+    container_name: produce
+    ports: 
+      - "9000:9000"
+    environment:
+      LISTEN_ADDRESS: '0.0.0.0:9000'
+      KAFKA_BROKERS: 'kfk1:19092,kfk2:29092,kfk3:39092'
+      KAFKA_TOPIC: 'foo'
+
+  consume1:
+    build: ./consume
+    container_name: consume1
+    environment:
+      KAFKA_BROKERS: 'kfk1:19092,kfk2:29092,kfk3:39092'
+      KAFKA_CONSUMER_GROUP_ID: 'consumer-group'
+      KAFKA_TOPIC: 'foo'
+
+  consume2:
+    build: ./consume
+    container_name: consume2
+    environment:
+      KAFKA_BROKERS: 'kfk1:19092,kfk2:29092,kfk3:39092'
+      KAFKA_CONSUMER_GROUP_ID: 'consumer-group'
+      KAFKA_TOPIC: 'foo'
+
+networks:
+  default:
+    external:
+      name: kafka_default
+```
