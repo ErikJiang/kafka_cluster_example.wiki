@@ -14,6 +14,10 @@
 
 ---
 
+![](https://user-images.githubusercontent.com/10629406/52687391-ab74db80-2f8c-11e9-8f72-aabc62a79e90.gif)
+
+---
+
 https://better-coding.com/building-apache-kafka-cluster-using-docker-compose-and-virtualbox/
 
 https://medium.com/@yusufs/getting-started-with-kafka-in-golang-14ccab5fa26
