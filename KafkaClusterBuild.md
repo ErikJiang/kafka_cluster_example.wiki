@@ -1,7 +1,5 @@
 # Kafka 集群构建
 
----
-
 ## 搭建 Kafka 集群
 
 搭建过程参照了: [Building Apache Kafka cluster using docker-compose and VirtualBox](https://better-coding.com/building-apache-kafka-cluster-using-docker-compose-and-virtualbox/) ，有兴趣可以看看原文；
@@ -66,8 +64,17 @@
       - ./zk3/data:/var/lib/zookeeper/data
       - ./zk3/log:/var/lib/zookeeper/log
 ```
-如上所示，zookeeper 集群由 zk1、zk2、zk3 三个节点构成，其中端口（ZOOKEEPER_CLIENT_PORT） 12181、22181、32181 供客户端使用；
-而 ZOOKEEPER_SERVERS 中的端口主要用于集群内部通信，区别在于像12888、22888、32888，后缀为2888的端口用于节点间对等通信，而像13888、23888、33888，后缀为3888的端口用于 leader 选举，具体说明见[ ZooKeeper 官方文档](https://zookeeper.apache.org/doc/current/zookeeperStarted.html)；
+如上所示，zookeeper 集群由 zk1、zk2、zk3 三个节点构成;
+
+其中 `ZOOKEEPER_CLIENT_PORT` 端口 12181、22181、32181 供客户端使用；
+
+而 `ZOOKEEPER_SERVERS` 中的端口主要用于集群内部通信，
+
+区别在于像 12888、22888、32888 后缀为 2888 的端口用于节点间对等通信，
+
+而像 13888、23888、33888 后缀为 3888 的端口用于 leader 选举;
+
+具体说明见[ ZooKeeper 官方文档](https://zookeeper.apache.org/doc/current/zookeeperStarted.html)；
 
 
 #### 2.2. 多节点 kafka
@@ -126,7 +133,7 @@
     volumes:
       - ./kfk3/data:/var/lib/kafka/data
 ```
-如上所示，kafka集群主要由kfk1、kfk2、kfk3构成，并且都分别连接了zookeeper 集群的客户端端口12181、22181、32181；
+如上所示，kafka集群主要由 kfk1、kfk2、kfk3 三个节点构成，并且都分别连接了 zookeeper 集群的 12181、22181、32181 客户端端口；
 
 ### 3. 设置 Hosts 域名
 由于 docker network 外部无法访问到 kfk1、kfk2、kfk3，所以需要对 /etc/hosts 文件进行设置；添加如下即可：
