@@ -298,4 +298,5 @@ networks:
 此处的 docker compose 复用了之前构建 kafka 集群时的默认网路 kafka_default，
 
 只有这样才能保证订阅和发布程序能够与 kafka 集群保持有效通信；
+
 ---
