@@ -15,14 +15,74 @@
 ---
 
 ## 搭建 Kafka 集群
-搭建过程参照了 [Building Apache Kafka cluster using docker-compose and VirtualBox](https://better-coding.com/building-apache-kafka-cluster-using-docker-compose-and-virtualbox/) 有兴趣可以看看原文；
+搭建过程参照了 [Building Apache Kafka cluster using docker-compose and VirtualBox](https://better-coding.com/building-apache-kafka-cluster-using-docker-compose-and-virtualbox/) ，有兴趣可以看看原文；
 
 服务构建的关联图参考如下：
 ![](https://user-images.githubusercontent.com/10629406/52687391-ab74db80-2f8c-11e9-8f72-aabc62a79e90.gif)
 
 #### 1. 首先准备基本环境
-* 一台类 unix 系统的主机（max osx、centos、ubuntu...）
+* 一台类 unix 系统的主机（mac、centos、ubuntu...）
 * 安装 docker 及 docker-compose，具体安装请根据系统环境搜索对应安装方法，这里提供一个[ centos 的安装方法](http://erikjiang.github.io/2018/11/13/InstallDockerCentOS/)
+
+#### 2. 编写 docker compose 配置
+项目 compose 编排配置见: [kafka/docker-compose.yml](https://github.com/ErikJiang/kafka_cluster_example/blob/master/kafka/docker-compose.yml)
+
+###### 2.1. 多节点 zookeeper
+``` yaml
+  zk1:
+    image: confluentinc/cp-zookeeper:5.1.0
+    container_name: zk1
+    ports:
+      - "12181:12181"
+    environment:
+      ZOOKEEPER_SERVER_ID: 1
+      ZOOKEEPER_CLIENT_PORT: 12181
+      ZOOKEEPER_TICK_TIME: 2000
+      ZOOKEEPER_INIT_LIMIT: 5
+      ZOOKEEPER_SYNC_LIMIT: 2
+      ZOOKEEPER_SERVERS: zk1:12888:13888;zk2:22888:23888;zk3:32888:33888
+    volumes:
+      - ./zk1/data:/var/lib/zookeeper/data
+      - ./zk1/log:/var/lib/zookeeper/log
+
+  zk2:
+    image: confluentinc/cp-zookeeper:5.1.0
+    container_name: zk2
+    ports:
+      - "22181:22181"
+    environment:
+      ZOOKEEPER_SERVER_ID: 2
+      ZOOKEEPER_CLIENT_PORT: 22181
+      ZOOKEEPER_TICK_TIME: 2000
+      ZOOKEEPER_INIT_LIMIT: 5
+      ZOOKEEPER_SYNC_LIMIT: 2
+      ZOOKEEPER_SERVERS: zk1:12888:13888;zk2:22888:23888;zk3:32888:33888
+    volumes:
+      - ./zk2/data:/var/lib/zookeeper/data
+      - ./zk2/log:/var/lib/zookeeper/log
+
+  zk3:
+    image: confluentinc/cp-zookeeper:5.1.0
+    container_name: zk3
+    ports:
+      - "32181:32181"
+    environment:
+      ZOOKEEPER_SERVER_ID: 3
+      ZOOKEEPER_CLIENT_PORT: 32181
+      ZOOKEEPER_TICK_TIME: 2000
+      ZOOKEEPER_INIT_LIMIT: 5
+      ZOOKEEPER_SYNC_LIMIT: 2
+      ZOOKEEPER_SERVERS: zk1:12888:13888;zk2:22888:23888;zk3:32888:33888
+    volumes:
+      - ./zk3/data:/var/lib/zookeeper/data
+      - ./zk3/log:/var/lib/zookeeper/log
+```
+如上所示，zookeeper 集群由 zk1、zk2、zk3 三个节点构成，其中端口（ZOOKEEPER_CLIENT_PORT） 12181、22181、32181 供客户端使用；
+而 ZOOKEEPER_SERVERS 中的端口主要用于集群内部通信，区别在于像12888、22888、32888，后缀为2888的端口用于节点间对等通信，而像13888、23888、33888，后缀为3888的端口用于 leader 选举，具体说明见[ ZooKeeper 官方文档](https://zookeeper.apache.org/doc/current/zookeeperStarted.html)；
+
+
+###### 2.2. 多节点 kafka
+
 
 ## 创建发布订阅服务
 
