@@ -3,3 +3,9 @@
 :beetle:
 :beetle:
 :beetle:
+![](https://github.com/ErikJiang/kafka_cluster_example/blob/master/gopher.png)
+:beetle:
+:beetle:
+:beetle:
+:beetle:
+:beetle:
