@@ -20,14 +20,14 @@
 服务构建的关联图参考如下：
 ![](https://user-images.githubusercontent.com/10629406/52687391-ab74db80-2f8c-11e9-8f72-aabc62a79e90.gif)
 
-#### 1. 首先准备基本环境
+### 1. 首先准备基本环境
 * 一台类 unix 系统的主机（mac、centos、ubuntu...）
 * 安装 docker 及 docker-compose，具体安装请根据系统环境搜索对应安装方法，这里提供一个[ centos 的安装方法](http://erikjiang.github.io/2018/11/13/InstallDockerCentOS/)
 
-#### 2. 编写 docker compose 配置
+### 2. 编写 docker compose 配置
 项目 compose 编排配置见: [kafka/docker-compose.yml](https://github.com/ErikJiang/kafka_cluster_example/blob/master/kafka/docker-compose.yml)
 
-###### 2.1. 多节点 zookeeper
+#### 2.1. 多节点 zookeeper
 ``` yaml
   zk1:
     image: confluentinc/cp-zookeeper:5.1.0
@@ -81,7 +81,63 @@
 而 ZOOKEEPER_SERVERS 中的端口主要用于集群内部通信，区别在于像12888、22888、32888，后缀为2888的端口用于节点间对等通信，而像13888、23888、33888，后缀为3888的端口用于 leader 选举，具体说明见[ ZooKeeper 官方文档](https://zookeeper.apache.org/doc/current/zookeeperStarted.html)；
 
 
-###### 2.2. 多节点 kafka
+#### 2.2. 多节点 kafka
+``` yaml
+  kfk1:
+    image: confluentinc/cp-kafka:5.1.0
+    container_name: kfk1
+    ports:
+      - "19092:19092"
+    expose:
+      - "19092"
+    depends_on:
+      - zk1
+      - zk2
+      - zk3
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zk1:12181,zk2:22181,zk3:32181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kfk1:19092
+    volumes:
+      - ./kfk1/data:/var/lib/kafka/data
+ 
+  kfk2:
+    image: confluentinc/cp-kafka:5.1.0
+    container_name: kfk2
+    ports:
+      - "29092:29092"
+    expose:
+      - "29092"
+    depends_on:
+      - zk1
+      - zk2
+      - zk3
+    environment:
+      KAFKA_BROKER_ID: 2
+      KAFKA_ZOOKEEPER_CONNECT: zk1:12181,zk2:22181,zk3:32181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kfk2:29092
+    volumes:
+      - ./kfk2/data:/var/lib/kafka/data
+ 
+  kfk3:
+    image: confluentinc/cp-kafka:5.1.0
+    container_name: kfk3
+    ports:
+      - "39092:39092"
+    expose:
+      - "39092"
+    depends_on:
+      - zk1
+      - zk2
+      - zk3
+    environment:
+      KAFKA_BROKER_ID: 3
+      KAFKA_ZOOKEEPER_CONNECT: zk1:12181,zk2:22181,zk3:32181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kfk3:39092
+    volumes:
+      - ./kfk3/data:/var/lib/kafka/data
+```
+如上所示，kafka集群主要由kfk1、kfk2、kfk3构成，并且都分别连接了zookeeper 集群的客户端端口12181、22181、32181
 
 
 ## 创建发布订阅服务
