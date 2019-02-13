@@ -137,8 +137,24 @@
     volumes:
       - ./kfk3/data:/var/lib/kafka/data
 ```
-如上所示，kafka集群主要由kfk1、kfk2、kfk3构成，并且都分别连接了zookeeper 集群的客户端端口12181、22181、32181
+如上所示，kafka集群主要由kfk1、kfk2、kfk3构成，并且都分别连接了zookeeper 集群的客户端端口12181、22181、32181；
 
+### 3. 设置 Hosts 域名
+由于 docker network 外部无法访问到 kfk1、kfk2、kfk3，所以需要对 /etc/hosts 文件进行设置；添加如下即可：
+```
+# 假设本地IP为: 192.168.0.166
+192.168.0.166 kfk1 kfk2 kfk3
+```
+
+### 4. 构建集群
+进入 docker-compose.yml 所在目录，并执行：
+``` sh
+$ docker-compose up -d
+```
+ok，至此 zookeeper 及 kafka 集群构建完成，如果构建过程出现问题，可查看[问题汇总]()
+
+### 5. 测试运行情况
+我们将使用 kafkacat 工具来对我们搭建的集群进行测试
 
 ## 创建发布订阅服务
 
