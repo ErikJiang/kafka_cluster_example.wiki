@@ -18,7 +18,9 @@
 
 2. [使用 Golang 创建 Kafka Pub/Sub 实例](https://github.com/ErikJiang/kafka_cluster_example/wiki/GoKafkaPubSubBuild)
 
-3. 并发测试
+3. [使用 ApacheBench 进行并发测试](https://github.com/ErikJiang/kafka_cluster_example/wiki/ApacheBenchTest)
+
+4. [使用 Makefile 简化构建命令操作](https://github.com/ErikJiang/kafka_cluster_example/wiki/UseMakefileBuild)
 
 ---
 
