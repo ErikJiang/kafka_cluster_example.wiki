@@ -1,5 +1,10 @@
 
-> Hope you guys like it!
+### Hope you guys like it!
+
+![](https://github.com/ErikJiang/kafka_cluster_example/blob/master/gopher.png)
+
+> 本项目见：[kafka_cluster_example](https://github.com/ErikJiang/kafka_cluster_example)
+
 
 这个实例做了些什么？
 1. 搭建了一个拥有 3 个节点 kafka 和 zookeeper 的 docker 集群服务；
