@@ -1,7 +1,4 @@
-
-### Hope you guys like it!
-
-![](https://github.com/ErikJiang/kafka_cluster_example/blob/master/gopher.png)
+![Hope you guys like it!](https://github.com/ErikJiang/kafka_cluster_example/blob/master/gopher.png)
 
 > 本项目见：[kafka_cluster_example](https://github.com/ErikJiang/kafka_cluster_example)
 
