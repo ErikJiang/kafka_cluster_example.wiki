@@ -5,13 +5,13 @@
 搭建过程参照了: [Building Apache Kafka cluster using docker-compose and VirtualBox](https://better-coding.com/building-apache-kafka-cluster-using-docker-compose-and-virtualbox/) ，有兴趣可以看看原文；
 
 服务构建的关联图参考如下：
-![](https://user-images.githubusercontent.com/10629406/52687391-ab74db80-2f8c-11e9-8f72-aabc62a79e90.gif);
+![](https://user-images.githubusercontent.com/10629406/52687391-ab74db80-2f8c-11e9-8f72-aabc62a79e90.gif)
 
 ### 1. 首先准备基本环境
 
 1.1. 需要一台 like unix 系统的主机（mac、centos、ubuntu...）,当然也可以使用 windows，但需要安装 [mingw](https://osdn.net/projects/mingw/releases/)；
 
-1.2. 安装 docker 及 docker-compose，具体安装请根据系统环境搜索对应安装方法，这里提供一个[ centos 的安装方法](http://erikjiang.github.io/2018/11/13/InstallDockerCentOS/)
+1.2. 安装 docker 及 docker-compose，具体安装请根据系统环境搜索对应安装方法，这里提供一个[ centos 的安装方法](http://erikjiang.github.io/2018/11/13/InstallDockerCentOS/);
 
 ### 2. 编写 docker compose 配置
 项目 compose 编排配置见: [kafka/docker-compose.yml](https://github.com/ErikJiang/kafka_cluster_example/blob/master/kafka/docker-compose.yml)
@@ -135,7 +135,9 @@
     volumes:
       - ./kfk3/data:/var/lib/kafka/data
 ```
-如上所示，kafka集群主要由 kfk1、kfk2、kfk3 三个节点构成，并且都分别连接了 zookeeper 集群的 12181、22181、32181 客户端端口；
+如上所示，kafka集群主要由 kfk1、kfk2、kfk3 三个节点构成，
+
+并且都分别连接了 zookeeper 集群的 12181、22181、32181 客户端端口；
 
 ### 3. 设置 Hosts 域名
 由于 docker network 外部无法访问到 kfk1、kfk2、kfk3，所以需要对 /etc/hosts 文件进行设置；
@@ -152,16 +154,20 @@
 ```
 
 ### 4. 构建集群
+
 进入 docker-compose.yml 所在目录，并执行：
 ``` sh
 $ docker-compose up -d
 ```
 如果已 clone 本项目，请按照 [readme.md](https://github.com/ErikJiang/kafka_cluster_example/blob/master/README.md) 说明构建；
 
-OK，至此 zookeeper 及 kafka 集群构建完成，如果构建过程出现问题，可查看：[问题汇总](https://github.com/ErikJiang/kafka_cluster_example/wiki/ProblemSummary)
+Alright，至此 zookeeper 及 kafka 集群构建完成，如果构建过程出现问题，可查看：[问题汇总](https://github.com/ErikJiang/kafka_cluster_example/wiki/ProblemSummary)
 
 ### 5. 测试运行情况
-我们将使用 [kafkacat](https://github.com/edenhill/kafkacat) 工具来对我们搭建的集群进行测试，kafkacat 是一个 kafka 客户端命令行工具，它可以模拟消息发布者、消息订阅者、查看当前服务状态信息等功能；
+
+我们将使用 [kafkacat](https://github.com/edenhill/kafkacat) 工具来对我们搭建的集群进行测试;
+
+kafkacat 是一个 kafka 客户端命令行工具，它可以模拟消息发布者、消息订阅者、查看当前服务状态信息等功能；
 
 我们先通过 kfk1 查看当前状态信息：
 ``` sh
