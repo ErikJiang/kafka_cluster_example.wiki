@@ -9,7 +9,7 @@
 
 ### 1. 首先准备基本环境
 
-1.1. 需要一台 like unix 系统的主机（mac、centos、ubuntu...）,当然也可以使用 windows，但需要安装 mingw (https://osdn.net/projects/mingw/releases/)；
+1.1. 需要一台 like unix 系统的主机（mac、centos、ubuntu...）,当然也可以使用 windows，但需要安装 [mingw](https://osdn.net/projects/mingw/releases/)；
 
 1.2. 安装 docker 及 docker-compose，具体安装请根据系统环境搜索对应安装方法，这里提供一个[ centos 的安装方法](http://erikjiang.github.io/2018/11/13/InstallDockerCentOS/)
 
