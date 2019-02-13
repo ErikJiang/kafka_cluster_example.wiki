@@ -5,7 +5,7 @@
 搭建过程参照了: [Building Apache Kafka cluster using docker-compose and VirtualBox](https://better-coding.com/building-apache-kafka-cluster-using-docker-compose-and-virtualbox/) ，有兴趣可以看看原文；
 
 服务构建的关联图参考如下：
-![](https://user-images.githubusercontent.com/10629406/52687391-ab74db80-2f8c-11e9-8f72-aabc62a79e90.gif)
+![](https://user-images.githubusercontent.com/10629406/52687391-ab74db80-2f8c-11e9-8f72-aabc62a79e90.gif);
 
 ### 1. 首先准备基本环境
 
