@@ -140,7 +140,7 @@
 
 首先，使用 `ipconfig` 或 `ifconfig -a` 查看本地IP，然后在 hosts 文件中添加映射关系：
 
-* windows 用户可以使用 [Hosts File Editor](https://github.com/scottlerch/HostsFileEditor) 进行添加修改；
+* windows 用户可使用 [Hosts File Editor](https://github.com/scottlerch/HostsFileEditor) 进行添加修改；
 * linux 用户直接 `vim /etc/hosts` 修改即可；
 
 类似如下：
@@ -154,7 +154,27 @@
 ``` sh
 $ docker-compose up -d
 ```
-ok，至此 zookeeper 及 kafka 集群构建完成，如果构建过程出现问题，可查看：[问题汇总](https://github.com/ErikJiang/kafka_cluster_example/wiki/ProblemSummary)
+如果已 clone 本项目，请按照 [readme.md](https://github.com/ErikJiang/kafka_cluster_example/blob/master/README.md) 说明构建；
+
+OK，至此 zookeeper 及 kafka 集群构建完成，如果构建过程出现问题，可查看：[问题汇总](https://github.com/ErikJiang/kafka_cluster_example/wiki/ProblemSummary)
 
 ### 5. 测试运行情况
-我们将使用 kafkacat 工具来对我们搭建的集群进行测试
+我们将使用 [kafkacat](https://github.com/edenhill/kafkacat) 工具来对我们搭建的集群进行测试，kafkacat 是一个 kafka 客户端命令行工具，它可以模拟消息发布者、消息订阅者、查看当前服务状态信息等功能；
+
+我们先通过 kfk1 查看当前状态信息：
+``` sh
+$ kafkacat -L -b kfk1:19092
+```
+
+创建一个中间人（broker）为 kfk1 向主题(topic) hello 推送消息的生产者
+``` sh
+$ kafkacat -P -b kfk1:19092 -t hello
+```
+
+创建一个中间人（broker）为 kfk3 从主题(topic) hello 接收消息的消费者
+``` sh
+$ kafkacat -C -b kfk3:39092 -t hello
+```
+
+
+
