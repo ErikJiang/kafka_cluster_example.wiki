@@ -55,10 +55,11 @@ Options are:
 ``` sh
 $ ab -n100 -c10 -T application/json -p test/ab_post_test.json http://127.0.0.1:9000/api/v1/data
 ```
-这条命令设置如下：
+这条命令指定如下信息：
 1. 总请求数为 100；
 2. 单次并发数为 10；
-3. 头信息 Content-Type 设置为：application/json；
+3. 头信息 Content-Type 设置为：`application/json`；
 4. 指定 POST 请求，且请求参数从 `test/ab_post_test.json` 文件中读取；
 5. 向地址：http://127.0.0.1:9000/api/v1/data 发送该请求；
 
+---
