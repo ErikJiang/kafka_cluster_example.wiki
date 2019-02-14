@@ -191,4 +191,6 @@ $ kafkacat -C -b kfk3:39092 -t hello
 
 至此，我们就可以通过生产者发布消息，然后通过消费者来观察是否能够正常订阅到消息了。
 
+关于 kafkacat 更多的操作，可参考：[kafkacat usage](https://docs.confluent.io/current/app-development/kafkacat-usage.html)
+
 
