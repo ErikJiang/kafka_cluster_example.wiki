@@ -300,3 +300,8 @@ networks:
 只有这样才能保证订阅和发布程序能够与 kafka 集群保持有效通信；
 
 ---
+
+参考阅读：
+
+* [Getting Started with Kafka in Golang](https://medium.com/@yusufs/getting-started-with-kafka-in-golang-14ccab5fa26)
+
