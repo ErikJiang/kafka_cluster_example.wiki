@@ -9,22 +9,22 @@ $ ab
 Usage: ab [options] [http[s]://]hostname[:port]/path
 Options are:
     -n requests     Number of requests to perform # 执行请求总数
-    -c concurrency  Number of multiple requests to make at a time # 单次并发多个请求数
-    -t timelimit    Seconds to max. to spend on benchmarking
+    -c concurrency  Number of multiple requests to make at a time # 单次并发请求数
+    -t timelimit    Seconds to max. to spend on benchmarking # 测试所需时间上限（单位：秒）
                     This implies -n 50000
-    -s timeout      Seconds to max. wait for each response
+    -s timeout      Seconds to max. wait for each response # 等待每个响应的时间（单位：秒）
                     Default is 30 seconds
-    -b windowsize   Size of TCP send/receive buffer, in bytes
-    -B address      Address to bind to when making outgoing connections
-    -p postfile     File containing data to POST. Remember also to set -T
-    -u putfile      File containing data to PUT. Remember also to set -T
-    -T content-type Content-type header to use for POST/PUT data, eg.
+    -b windowsize   Size of TCP send/receive buffer, in bytes # TCP 发送/接收 缓存 buffer 大小设置（单位：字节）
+    -B address      Address to bind to when making outgoing connections # 指定发起连接时所绑定的地址
+    -p postfile     File containing data to POST. Remember also to set -T # POST 请求数据文件指定
+    -u putfile      File containing data to PUT. Remember also to set -T # PUT 请求数据文件指定
+    -T content-type Content-type header to use for POST/PUT data, eg. # 当进行 POST/PUT 请求时，设置 Content-type 头信息
                     'application/x-www-form-urlencoded'
                     Default is 'text/plain'
-    -v verbosity    How much troubleshooting info to print
-    -w              Print out results in HTML tables
-    -i              Use HEAD instead of GET
-    -x attributes   String to insert as table attributes
+    -v verbosity    How much troubleshooting info to print # 故障排除信息打印数量设置
+    -w              Print out results in HTML tables # 以 HTML 表格形式打印输出结果
+    -i              Use HEAD instead of GET # 使用 HEAD 代替 GET
+    -x attributes   String to insert as table attributes 
     -y attributes   String to insert as tr attributes
     -z attributes   String to insert as td or th attributes
     -C attribute    Add cookie, eg. 'Apache=1234'. (repeatable)
