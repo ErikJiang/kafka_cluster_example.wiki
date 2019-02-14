@@ -1,4 +1,4 @@
-### kafka cluster example
+### 🐞 kafka cluster example
 
 这个实例做了些什么？
 1. 搭建了一个拥有 3 个节点 kafka 和 zookeeper 的 docker 集群服务；
