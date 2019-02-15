@@ -131,6 +131,8 @@ func httpServer(producer sarama.AsyncProducer, topicName, listenAddr string) err
 	return router.Run(listenAddr)
 }
 ```
+这里需要注意，在创建 topic 时，所设置的 NumPartitions 数量应该大于等于消费组中消费者的数量，因为在 kafka 中，一个消费者分配一个 partition；
+
 
 ## 关于订阅
 
