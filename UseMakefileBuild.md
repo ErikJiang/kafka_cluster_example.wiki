@@ -11,7 +11,7 @@
 
 如果是 like Uinx 系统，找到对应的包管理器，比如:`brew`、`apt`、`yum`，直接命令安装即可；
 
-如果是 Windows 系统，劳驾下载 [mingw](http://www.mingw.org/category/wiki/download)，然后指定该 bin 目录设置环境变量（命令：`mingw32-make`）；
+如果是 Windows 系统，劳驾下载 [mingw](http://www.mingw.org/category/wiki/download)，然后指定该 bin 目录设置环境变量(命令：`mingw32-make`)；
 
 ### 目标 target
 
