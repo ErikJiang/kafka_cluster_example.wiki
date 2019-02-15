@@ -49,6 +49,32 @@ Makefile 文件由一系列规则（rules）构成。每条规则的格式类似
 若要求目标在单个 shell 中执行多条命令，那么命令可以使用 `;` 分割，如果命令多到必须换行时，可在行尾添加 `\`；
 
 
+### 项目实例
+
+本项目: [Makefile](https://github.com/ErikJiang/kafka_cluster_example/blob/master/Makefile)
+
+``` sh
+$ make
+
+Choose a command run in kafka_cluster_example:
+
+Usage: make [target]
+
+Valid target values are:
+
+vendor                  Auto generate go vendor dir.
+up                      Docker compose up for src.
+down                    Docker compose down for src.
+ps                      Docker compose ps for src.
+logs                    Docker compose logs for src.
+clean                   Clean up docker images for src.
+test                    Apache benchmark test for src.
+kafka-up                Docker compose up for kafka services.
+kafka-down              Docker compose down for kafka services.
+kafka-clean             Clean up log and data files for kafka services.
+kafka-test              Check running state of the kafka service.
+help                    print this help message and exit.
+```
 ---
 
 更多可参考：
