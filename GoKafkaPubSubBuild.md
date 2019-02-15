@@ -1,14 +1,15 @@
 # 创建 Kafka 订阅发布实例
 
-这里用到了两个重要的包：
+在 golang 中对 kafka 的应用，会涉及到两个关键的 package：
+
 * [github.com/Shopify/sarama](https://github.com/Shopify/sarama)
 * [github.com/bsm/sarama-cluster](https://github.com/bsm/sarama-cluster)
 
-为什么有了 sarama 还要使用 sarama-cluster ? 
+##### Q: 为什么有了 sarama 还要使用 sarama-cluster ? 
 
-由于本项目实例使用到了 kafka consumer group 的特性，sarama 本身并不支持消费组，
+##### A: 由于本项目实例使用到了 kafka consumer group 的特性，sarama 本身并不支持消费组，而作为 sarama 的扩展，sarama-cluster 能够有效支持消费组；
 
-而作为 sarama 的扩展，sarama-cluster 能够有效支持消费组；
+---
 
 本项目采用的是一个发布者（produce）节点、两个消费者（consume）节点（同属一个消费组）的 docker compose 编排配置；
 
